@@ -122,3 +122,19 @@ Widok mobilny:
 ![Widok mobilny](docs/screenshots/mobile.png)
 
 Układ mobilny sprawdzono na stronie głównej oraz w formularzach dodawania i edycji. Tabela na wąskim ekranie umożliwia przewijanie poziome.
+
+
+## Automatyczne uruchamianie aplikacji (Windows)
+
+1. Zainstaluj Node.js (minimum 22.13.0).
+2. Pobierz i rozpakuj projekt.
+3. Kliknij dwukrotnie plik `START.bat`.
+4. Poczekaj na automatyczne otwarcie aplikacji w przeglądarce.
+
+Skrypt automatycznie instaluje zależności, kompiluje aplikację
+i uruchamia serwer pod adresem http://localhost:3000.
+
+Podczas instalacji zależności wymagane jest połączenie z internetem.
+Aby zatrzymać aplikację, naciśnij Ctrl+C w oknie serwera.
+
+Instalacja Visual Studio Code nie jest wymagana.
