@@ -29,3 +29,18 @@ Przykładowa odpowiedź 201:
 
 ## Zrzuty ekranu
 Do uzupełnienia po uruchomieniu: lista, formularz, widok mobilny.
+
+## Frameworki
+| Nazwa | Wersja (zakres) | Kategoria | Rola |
+|---|---|---|---|
+| Next.js | 16.x | A | App Router, strony dynamiczne, route handlers |
+| Bootstrap | 5.3.x | B | siatka, formularze, karty, alerty, responsywność |
+| Playwright | 1.x | C | testy E2E i API |
+
+## Testy i produkcja
+`npx playwright install chromium` i `npm test`. Testy korzystają z oddzielnej bazy data/test.sqlite. Scenariusze: dodanie, odczyt, edycja, usunięcie, walidacja UI i API.
+`npm run build` i `npm start` uruchamiają wersję produkcyjną.
+
+## Bezpieczeństwo
+Walidacja po obu stronach, parametryzowane zapytania SQLite, ograniczenia długości i wartości pól, .env i baza poza Git. Aplikacja demonstracyjna bez uwierzytelniania; nie publikować z rzeczywistymi danymi.
+Audyt: uruchom `npm audit` po instalacji, zapisz rzeczywisty wynik tutaj. Nie wykonano audytu ani testów E2E w środowisku przygotowania (brak dostępu do npm).

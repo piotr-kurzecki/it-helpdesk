@@ -1,0 +1,11 @@
+import {test,expect} from '@playwright/test';
+const ticket={title:'Awaria testowa',description:'Opis awarii',reporter:'Tester',priority:'Wysoki',status:'Otwarte'};
+let ids=[];
+test.afterEach(async({request})=>{for(const id of ids)await request.delete(`/api/tickets/${id}`);ids=[];});
+async function create(request){const r=await request.post('/api/tickets',{data:ticket});expect(r.status()).toBe(201);const t=await r.json();ids.push(t.id);return t;}
+test('Dodawanie zgłoszenia przez formularz',async({page,request})=>{await page.goto('/tickets/new');await page.getByLabel('Tytuł').fill('Nowe zgłoszenie E2E');await page.getByLabel('Opis').fill('Opis');await page.getByLabel('Zgłaszający').fill('Tester');const response=page.waitForResponse(r=>r.url().endsWith('/api/tickets')&&r.request().method()==='POST');await page.getByRole('button',{name:'Zapisz zgłoszenie'}).click();const r=await response;expect(r.status()).toBe(201);ids.push((await r.json()).id);await expect(page.getByRole('link',{name:'Nowe zgłoszenie E2E'})).toBeVisible();});
+test('Wyświetlanie szczegółów',async({page,request})=>{const t=await create(request);await page.goto(`/tickets/${t.id}`);await expect(page.getByLabel('Tytuł')).toHaveValue(ticket.title);});
+test('Edycja statusu',async({page,request})=>{const t=await create(request);await page.goto(`/tickets/${t.id}`);await page.getByLabel('Status',{exact:true}).selectOption('Zamknięte');await page.getByRole('button',{name:'Zapisz zgłoszenie'}).click();await expect(page.getByRole('status')).toHaveText('Zapisano zgłoszenie.');expect((await (await request.get(`/api/tickets/${t.id}`)).json()).status).toBe('Zamknięte');});
+test('Usuwanie z potwierdzeniem',async({page,request})=>{const t=await create(request);await page.goto(`/tickets/${t.id}`);page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Usuń zgłoszenie'}).click();await expect(page).toHaveURL(/\/$/);expect((await request.get(`/api/tickets/${t.id}`)).status()).toBe(404);});
+test('Walidacja pustego formularza',async({page})=>{await page.goto('/tickets/new');await page.getByRole('button',{name:'Zapisz zgłoszenie'}).click();await expect(page.getByText('Tytuł: wymagane od 1 do 120 znaków.')).toBeVisible();});
+test('API odrzuca błędne dane',async({request})=>{expect((await request.post('/api/tickets',{data:{title:''}})).status()).toBe(400);});
