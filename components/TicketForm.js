@@ -1,0 +1,10 @@
+'use client';
+import {useState} from 'react';
+import {useRouter} from 'next/navigation';
+import {validate,priorities,statuses} from '../lib/validation.mjs';
+export default function TicketForm({ticket}) {
+ const router=useRouter(); const [data,setData]=useState(ticket||{title:'',description:'',reporter:'',priority:'Średni',status:'Otwarte'}); const [errors,setErrors]=useState({}); const [message,setMessage]=useState(''); const [busy,setBusy]=useState(false);
+ const change=(e)=>setData({...data,[e.target.name]:e.target.value});
+ async function submit(e){e.preventDefault(); const errs=validate(data);setErrors(errs);if(Object.keys(errs).length)return;setBusy(true);setMessage('');try{const r=await fetch(ticket?`/api/tickets/${ticket.id}`:'/api/tickets',{method:ticket?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const result=await r.json();if(!r.ok){setErrors(result.errors||{});throw Error(result.error||'Błąd zapisu');}router.push('/?saved=1');}catch(e){setMessage(e.message);}finally{setBusy(false);}}
+ return <form noValidate onSubmit={submit} className="card p-4 gap-3">{message&&<div role="alert" className="alert alert-danger">{message}</div>}{[['title','Tytuł'],['reporter','Zgłaszający'],['description','Opis'],['priority','Priorytet'],['status','Status']].map(([key,label])=><div key={key}><label className="form-label" htmlFor={key}>{label}</label>{key==='description'?<textarea id={key} name={key} className={`form-control ${errors[key]?'is-invalid':''}`} rows={4} value={data[key]} onChange={change}/>:key==='priority'||key==='status'?<select id={key} name={key} className="form-select" value={data[key]} onChange={change}>{(key==='priority'?priorities:statuses).map(v=><option key={v}>{v}</option>)}</select>:<input id={key} name={key} className={`form-control ${errors[key]?'is-invalid':''}`} value={data[key]} onChange={change}/>} {errors[key]&&<div className="text-danger small" role="alert">{errors[key]}</div>}</div>)}<button className="btn btn-primary align-self-start" disabled={busy}>{busy?'Zapisywanie…':'Zapisz zgłoszenie'}</button></form>
+}

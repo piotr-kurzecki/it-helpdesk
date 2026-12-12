@@ -21,3 +21,11 @@ Przykładowa odpowiedź 201:
 ```json
 {"id":1,"title":"Brak internetu","description":"Nie działa sieć","reporter":"Jan","priority":"Wysoki","status":"Otwarte","created_at":"2026-12-12 10:00:00"}
 ```
+
+## Strony
+- `/` – lista, statystyki, wyszukiwanie i filtrowanie.
+- `/tickets/new` – formularz dodawania.
+- `/tickets/[id]` – szczegóły, edycja i usuwanie.
+
+## Zrzuty ekranu
+Do uzupełnienia po uruchomieniu: lista, formularz, widok mobilny.

@@ -1,0 +1,5 @@
+'use client';
+import {use, useEffect,useState} from 'react';
+import {useRouter} from 'next/navigation';
+import TicketForm from '../../../components/TicketForm';
+export default function Details({params}){const {id}=use(params);const router=useRouter();const [ticket,setTicket]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(false);useEffect(()=>{fetch(`/api/tickets/${id}`).then(async r=>{const d=await r.json();if(!r.ok)throw Error(d.error);return d;}).then(setTicket).catch(e=>setError(e.message));},[id]);async function remove(){if(!confirm('Usunąć zgłoszenie?'))return;setBusy(true);try{const r=await fetch(`/api/tickets/${id}`,{method:'DELETE'});if(!r.ok)throw Error('Nie udało się usunąć zgłoszenia.');router.push('/');}catch(e){setError(e.message);setBusy(false);}}return <><h1 className="mb-3">Zgłoszenie #{id}</h1>{error&&<div role="alert" className="alert alert-danger">{error}</div>}{ticket?<><p className="text-secondary">Utworzono: {ticket.created_at} UTC</p><TicketForm ticket={ticket}/><button className="btn btn-outline-danger mt-3" disabled={busy} onClick={remove}>Usuń zgłoszenie</button></>:!error&&<p role="status">Ładowanie…</p>}</>}
