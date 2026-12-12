@@ -1,0 +1,1 @@
+{"name":"it-helpdesk","version":"1.0.0","private":true,"scripts":{"dev":"next dev","build":"next build","start":"next start","test":"playwright test"},"dependencies":{"next":"^16.0.0","react":"^19.2.0","react-dom":"^19.2.0","bootstrap":"^5.3.8"},"devDependencies":{"@playwright/test":"^1.56.0"},"engines":{"node":">=22.13.0"}}
